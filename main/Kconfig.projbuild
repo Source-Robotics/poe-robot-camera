@@ -1,0 +1,52 @@
+menu "Robot camera"
+    config ROBOTCAM_USB_POWER_REWORKED
+        bool "USB device power wiring and host VBUS sensing have been qualified"
+        default n
+        help
+            Required for USB device mode. The stock Type-A port drives 5 V.
+            See docs/hardware.md before enabling. This is a hardware property,
+            not a software-controlled power switch.
+    config ROBOTCAM_USB_VBUS_GPIO
+        int "GPIO connected to conditioned HOST VBUS (-1 disables auto detection)"
+        range -1 54
+        default -1
+    config ROBOTCAM_DEFAULT_MODE
+        int "Boot mode: 0 auto, 1 Ethernet MJPEG, 2 USB MJPEG, 3 H264, 4 record"
+        range 0 4
+        default 0
+    config ROBOTCAM_RECORDING
+        bool "1280x960 Ethernet recording mode"
+        depends on CAMERA_OV5647 && ESP_VIDEO_ENABLE_HW_H264_VIDEO_DEVICE
+        select CAMERA_OV5647_MIPI_RAW10_1280X960_BINNING_45FPS
+        default y
+        help
+            Enable the mode record UART command. It uses the OV5647's binned
+            1280x960 format and sets the sensor frame period for 30 fps.
+    config ROBOTCAM_FRAME_BYTES
+        int "Maximum encoded frame size in bytes"
+        range 262144 4194304
+        default 2097152
+    config ROBOTCAM_JPEG_QUALITY
+        int "JPEG quality"
+        range 1 95
+        default 85
+    config ROBOTCAM_EXPOSURE_US
+        int "Fixed exposure in microseconds (0 enables sensor automatic exposure and gain)"
+        range 0 25000
+        default 20000
+    config ROBOTCAM_GAIN_X16
+        int "Manual analogue gain, units of 1/16 (16 = 1x)"
+        range 16 256
+        default 64
+    config ROBOTCAM_ISP_TONE_CURVE
+        bool "Use hardware demosaic and display gamma"
+        depends on ESP_VIDEO_ENABLE_ISP_VIDEO_DEVICE && !ESP_VIDEO_ENABLE_ISP_PIPELINE_CONTROLLER
+        default y
+        help
+            Render the sensor's linear Bayer output for ordinary video viewers.
+            Disable to use the ISP driver's default demosaic and linear tone curve.
+    config ROBOTCAM_H264_BITRATE
+        int "H264 bitrate (bits/s)"
+        range 25000 25000000
+        default 6000000
+endmenu

@@ -1,0 +1,2 @@
+#pragma once
+#define CONFIG_ROBOTCAM_FRAME_BYTES 512

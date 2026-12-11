@@ -1,0 +1,2 @@
+# Optional. Ethernet tools use only Python's standard library.
+av>=14,<18

@@ -1,0 +1,5 @@
+# COMPILE CHECK ONLY. GPIO2 is an example, not qualified board wiring.
+# Never flash this configuration onto the stock USB-A power circuit.
+CONFIG_ROBOTCAM_USB_POWER_REWORKED=y
+CONFIG_ROBOTCAM_USB_VBUS_GPIO=2
+CONFIG_ROBOTCAM_DEFAULT_MODE=2
